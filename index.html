@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio Ivaneja — Kraljevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:    #0A0A0A;
+  --black2:   #111111;
+  --black3:   #1A1A1A;
+  --black4:   #222222;
+  --gold:     #C9A84C;
+  --gold2:    #E2C46A;
+  --gold3:    #F0D878;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-line:rgba(201,168,76,0.25);
+  --white:    #FFFFFF;
+  --off:      #F5F0E8;
+  --gray:     #888880;
+  --gray2:    #555550;
+  --gMetal: linear-gradient(135deg,#8B6010 0%,#C9A84C 25%,#F0D878 50%,#E2C46A 70%,#8B6010 100%);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--off);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+
+/* ── SVG DEFS ── */
+/* defined inline in body */
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;border-bottom:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s}
+nav.scrolled{background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border-bottom-color:var(--gold-line)}
+.nav-logo{display:flex;align-items:center;text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;background:var(--gold);transition:right .3s ease}
+.nav-links a:hover{color:var(--gold2)}
+.nav-links a:hover::after{right:0}
+.nav-book{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.6rem 1.5rem;cursor:pointer;transition:background .25s,color .25s,transform .2s;position:relative;overflow:hidden}
+.nav-book::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:0}
+.nav-book:hover::before{transform:scaleX(1)}
+.nav-book:hover{color:var(--black)}
+.nav-book span{position:relative;z-index:1}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:.25rem;flex-shrink:0}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--gold);transition:transform .3s,opacity .3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* Mobile menu */
+.mobile-menu{position:fixed;inset:0;background:rgba(10,10,10,0.98);backdrop-filter:blur(24px);z-index:350;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu-logo{margin-bottom:1rem}
+.mobile-menu a{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:var(--off);text-decoration:none;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold2)}
+.mobile-divider{width:40px;height:1px;background:var(--gold-line)}
+.mobile-cta{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;background:var(--gold);color:var(--black);border:none;padding:.9rem 2.25rem;cursor:pointer;text-decoration:none;margin-top:.5rem;transition:background .25s}
+.mobile-cta:hover{background:var(--gold3)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--black);position:relative;display:flex;align-items:center;overflow:hidden}
+
+/* Fine grid */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+/* Massive background triangle */
+.hero-bg-tri{position:absolute;right:-5%;top:-10%;width:65%;opacity:.04;pointer-events:none}
+.hero-bg-tri svg{width:100%;height:auto}
+
+/* Gold glow */
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);top:50%;left:60%;transform:translate(-50%,-50%);pointer-events:none}
+
+.hero-content{position:relative;z-index:5;padding:0 3.5rem;max-width:780px}
+
+.hero-est{font-family:'Barlow Condensed',sans-serif;font-size:.58rem;font-weight:500;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem;opacity:0;animation:slideUp .7s ease forwards .2s}
+.hero-est-line{width:40px;height:1px;background:var(--gold);opacity:.6}
+
+.hero-title{opacity:0;animation:slideUp .8s ease forwards .4s;margin-bottom:.5rem}
+.hero-studio{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1rem,2vw,1.4rem);font-weight:400;letter-spacing:.5em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:.25rem}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,13vw,12rem);letter-spacing:.06em;line-height:.9;color:var(--white);display:block}
+.hero-name .gold-txt{background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-tagline{font-family:'Barlow',sans-serif;font-size:clamp(.9rem,1.5vw,1.1rem);font-weight:300;font-style:italic;color:var(--gray);line-height:1.7;max-width:440px;margin:2rem 0 3rem;opacity:0;animation:slideUp .8s ease forwards .65s}
+
+.hero-pills{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:3.5rem;opacity:0;animation:slideUp .7s ease forwards .85s}
+.hero-pill{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--gold-line);color:var(--gray);padding:.35rem .9rem;transition:border-color .25s,color .25s}
+.hero-pill:hover{border-color:var(--gold);color:var(--gold2)}
+
+.hero-actions{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;opacity:0;animation:slideUp .7s ease forwards 1.05s}
+.btn-gold{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:var(--black);border:1px solid var(--gold);padding:.9rem 2.25rem;cursor:pointer;text-decoration:none;display:inline-block;transition:background .25s,transform .2s;position:relative;overflow:hidden}
+.btn-gold::after{content:'';position:absolute;bottom:-3px;right:-3px;inset:3px -3px -3px 3px;background:rgba(139,96,16,.5);z-index:-1;transition:inset .2s}
+.btn-gold:hover{background:var(--gold2);transform:translate(-1px,-1px)}
+.btn-gold:hover::after{inset:4px -4px -4px 4px}
+.btn-ghost{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:1px solid var(--gold-line);color:var(--gray);padding:.9rem 2rem;cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .25s,color .25s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* Rating — bottom right */
+.hero-rating{position:absolute;bottom:3.5rem;right:3.5rem;text-align:right;z-index:5;opacity:0;animation:slideUp .7s ease forwards 1.2s}
+.hr-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hr-stars{color:var(--gold);font-size:.8rem;letter-spacing:.15em}
+.hr-label{font-family:'Barlow Condensed',sans-serif;font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gray2);margin-top:.2rem}
+
+/* Scroll hint */
+.hero-scroll{position:absolute;bottom:3.5rem;left:3.5rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:5;opacity:0;animation:fadeIn .8s ease forwards 1.4s}
+.hs-line{width:1px;height:50px;background:linear-gradient(to bottom,transparent,var(--gold-line));animation:pulseDown 2s ease-in-out infinite}
+.hs-txt{font-family:'Barlow Condensed',sans-serif;font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray2)}
+@keyframes pulseDown{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(1.3);opacity:1}}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── GOLD RULE ── */
+.gold-rule{height:1px;background:linear-gradient(to right,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
+.gold-rule-3{height:3px;background:linear-gradient(to right,transparent,var(--gold) 30%,var(--gold3) 50%,var(--gold) 70%,transparent)}
+
+/* ── STATS STRIP ── */
+.stats{background:var(--black2);border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--gold-line);position:relative;overflow:hidden}
+.stat:last-child{border-right:none}
+.stat::before{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:var(--gMetal);transform:scaleX(0);transition:transform .4s ease}
+.stat:hover::before{transform:scaleX(1)}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;display:block}
+.stat-l{font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gray2);margin-top:.35rem}
+
+/* ── SECTION COMMONS ── */
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.sec-tag::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0;opacity:.7}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:.06em;color:var(--white);line-height:1}
+.sec-title .gold-txt{background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── ABOUT ── */
+.about{display:grid;grid-template-columns:1fr 1fr;min-height:60vh}
+.about-left{background:var(--black2);padding:7rem 4rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--gold-line);position:relative;overflow:hidden}
+.about-left::before{content:'';position:absolute;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-bottom:312px solid rgba(201,168,76,.03);bottom:-60px;left:calc(50% - 180px);pointer-events:none}
+.about-text{font-size:.95rem;color:var(--gray);line-height:1.85;margin-top:1.5rem}
+.about-text strong{color:var(--off);font-weight:400}
+.about-quote{margin-top:2rem;border-left:2px solid var(--gold);padding-left:1.25rem;font-style:italic;color:var(--gray);font-size:1rem;line-height:1.7}
+.about-right{background:var(--black3);padding:7rem 4rem;display:flex;flex-direction:column;gap:0}
+.about-feat{display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid rgba(201,168,76,.08);transition:padding-left .25s}
+.about-feat:first-child{border-top:1px solid rgba(201,168,76,.08)}
+.about-feat:hover{padding-left:.75rem}
+.af-icon{width:42px;height:42px;border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:border-color .25s,background .25s}
+.about-feat:hover .af-icon{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.af-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gray2);margin-bottom:.2rem}
+.af-val{font-size:.9rem;color:var(--off)}
+
+/* ── SERVICES ── */
+.services{background:var(--black);padding:8rem 3.5rem;position:relative;overflow:hidden}
+.services::after{content:'';position:absolute;width:0;height:0;border-left:250px solid transparent;border-right:250px solid transparent;border-bottom:432px solid rgba(201,168,76,.02);bottom:-100px;right:-50px;pointer-events:none}
+.svc-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;flex-wrap:wrap;gap:2rem;position:relative;z-index:1}
+.svc-note{font-size:.85rem;font-style:italic;color:var(--gray2);max-width:260px;text-align:right;line-height:1.7}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.08);position:relative;z-index:1}
+.svc-card{background:var(--black2);padding:2.5rem 2rem;position:relative;overflow:hidden;cursor:default;transition:background .3s}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,transparent 60%);transform:translateX(-100%);transition:transform .4s ease}
+.svc-card:hover::before{transform:translateX(0)}
+.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gMetal);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(201,168,76,.07);position:absolute;top:1rem;right:1.25rem;line-height:1;transition:color .3s}
+.svc-card:hover .svc-num{color:rgba(201,168,76,.15)}
+.svc-icon{font-size:1.4rem;margin-bottom:1rem;display:block;position:relative;z-index:1}
+.svc-name{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--off);margin-bottom:.5rem;position:relative;z-index:1;transition:color .3s}
+.svc-card:hover .svc-name{color:var(--gold2)}
+.svc-desc{font-size:.78rem;color:var(--gray2);line-height:1.65;margin-bottom:1.25rem;position:relative;z-index:1}
+.svc-price{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+
+/* Bottom row — 3 cards centered */
+.svc-grid-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.08);border-top:none;position:relative;z-index:1}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--black2);padding:8rem 3.5rem;position:relative;overflow:hidden;border-top:1px solid var(--gold-line)}
+.testimonials::before{content:'"';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:30rem;color:rgba(201,168,76,.03);top:-4rem;left:-1rem;line-height:1;pointer-events:none}
+.testi-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;flex-wrap:wrap;gap:2rem}
+.testi-summary{display:flex;align-items:center;gap:1.5rem;border:1px solid var(--gold-line);padding:1.25rem 2rem;background:rgba(201,168,76,.03)}
+.ts-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.ts-stars{color:var(--gold);font-size:.85rem;letter-spacing:.12em}
+.ts-label{font-family:'Barlow Condensed',sans-serif;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gray2);margin-top:.25rem}
+
+/* Carousel */
+.car-outer{position:relative;overflow:hidden;touch-action:pan-y}
+.car-track{display:flex;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.testi-card{background:var(--black3);border:1px solid rgba(201,168,76,.1);padding:2.5rem;flex-shrink:0;position:relative;transition:border-color .3s}
+.testi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gMetal);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.testi-card:hover{border-color:rgba(201,168,76,.3)}
+.testi-card:hover::before{transform:scaleX(1)}
+.tc-stars{color:var(--gold);font-size:.7rem;letter-spacing:.15em;margin-bottom:1.25rem}
+.tc-google{position:absolute;top:1.5rem;right:1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray2);border:1px solid rgba(201,168,76,.15);padding:.25rem .6rem}
+.tc-text{font-size:.9rem;font-style:italic;color:var(--gray);line-height:1.8;margin-bottom:2rem}
+.tc-author{display:flex;align-items:center;gap:1rem;border-top:1px solid rgba(201,168,76,.08);padding-top:1.25rem}
+.tc-avatar{width:38px;height:38px;background:rgba(201,168,76,.1);border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0}
+.tc-avatar-wrap{width:38px;height:38px;background:rgba(201,168,76,.08);border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tc-name{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--off)}
+.tc-when{font-size:.65rem;color:var(--gray2);margin-top:.1rem}
+
+/* Carousel controls */
+.car-controls{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:2.5rem}
+.car-btn{width:44px;height:44px;border:1px solid var(--gold-line);background:transparent;color:var(--gold);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.car-btn:hover{border-color:var(--gold);background:rgba(201,168,76,.08);color:var(--gold3)}
+.car-btn:disabled{opacity:.2;cursor:default}
+.car-dots{display:flex;gap:.5rem;align-items:center}
+.dot{width:6px;height:6px;border:none;background:var(--gold-line);cursor:pointer;transition:all .3s;clip-path:polygon(50% 0%,100% 100%,0% 100%)}
+.dot.active{background:var(--gold);transform:scale(1.4)}
+
+/* ── BOOKING ── */
+.booking{background:var(--black);padding:8rem 3.5rem;border-top:1px solid var(--gold-line);position:relative;overflow:hidden}
+.booking::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.bk-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.bk-head{text-align:center;margin-bottom:3rem}
+.bk-sub{font-size:.85rem;font-style:italic;color:var(--gray2);margin-top:.75rem}
+
+/* Steps */
+.steps-row{display:flex;align-items:flex-start;justify-content:center;margin-bottom:3rem;flex-wrap:wrap}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.step-dot{width:36px;height:36px;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;color:var(--gray2);transition:all .3s;flex-shrink:0;background:var(--black2)}
+.step-dot.active{border-color:var(--gold);color:var(--gold2);background:rgba(201,168,76,.08)}
+.step-dot.done{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.step-line{height:1px;width:70px;background:rgba(201,168,76,.15);margin-top:18px;flex-shrink:0}
+.step-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray2);text-align:center}
+.step-item.active .step-lbl{color:var(--gold)}
+
+.bk-panel{display:none}
+.bk-panel.active{display:block}
+
+/* Svc grid */
+.bk-svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.08);margin-bottom:2rem}
+.bk-svc{background:var(--black2);padding:1.25rem 1rem;cursor:pointer;transition:background .25s;position:relative;border:2px solid transparent}
+.bk-svc:hover{background:var(--black3)}
+.bk-svc.selected{background:rgba(201,168,76,.07);border-color:var(--gold)}
+.bk-check{position:absolute;top:.6rem;right:.6rem;width:16px;height:16px;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:transparent;transition:all .25s}
+.bk-svc.selected .bk-check{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.bk-svc-name{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--off);margin-bottom:.2rem}
+.bk-svc-price{font-size:.65rem;color:var(--gray2)}
+.bk-svc.selected .bk-svc-price{color:var(--gold)}
+
+/* Calendar */
+.cal-wrap{margin-bottom:2rem;background:var(--black2);border:1px solid rgba(201,168,76,.1);padding:2rem}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.cal-lbl{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--gold2)}
+.cal-arr{width:36px;height:36px;border:1px solid var(--gold-line);background:transparent;color:var(--gold);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.cal-arr:hover{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dlbl{font-family:'Barlow Condensed',sans-serif;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray2);text-align:center;padding:.5rem 0}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;color:rgba(245,240,232,.2);cursor:default;transition:all .2s;position:relative;border:1px solid transparent}
+.cal-day.available{color:var(--off);cursor:pointer}
+.cal-day.available:hover{background:rgba(201,168,76,.08);border-color:var(--gold-line);color:var(--gold2)}
+.cal-day.selected{background:var(--gold)!important;color:var(--black)!important;font-weight:600;border-color:transparent}
+.cal-day.today::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3px;height:3px;background:var(--gold)}
+.cal-day.past{opacity:.2}
+
+/* Time slots */
+.time-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:2rem}
+.time-slot{padding:.75rem .4rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.05em;border:1px solid rgba(201,168,76,.12);cursor:pointer;transition:all .25s;color:var(--off);background:var(--black2)}
+.time-slot.booked{color:var(--gray2);border-color:rgba(255,255,255,.04);cursor:not-allowed;background:var(--black3);text-decoration:line-through;opacity:.4}
+.time-slot.available:hover{border-color:var(--gold);background:rgba(201,168,76,.07);color:var(--gold2)}
+.time-slot.selected{background:var(--gold);color:var(--black);border-color:transparent;font-weight:600}
+.slot-st{display:block;font-size:.4rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;opacity:.6}
+
+/* Confirm */
+.confirm-box{background:var(--black2);border:1px solid var(--gold-line);padding:2.5rem;margin-bottom:2rem}
+.confirm-ttl{font-family:'Barlow Condensed',sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,.1)}
+.confirm-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(201,168,76,.06)}
+.confirm-row:last-child{border-bottom:none}
+.cr-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray2)}
+.cr-val{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.06em;color:var(--off)}
+
+/* BK Form */
+.bk-form{display:flex;flex-direction:column;gap:1.25rem}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.bk-field{display:flex;flex-direction:column;gap:.4rem}
+.bk-field label{font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gray2)}
+.bk-field input{background:var(--black2);border:1px solid rgba(201,168,76,.15);padding:.85rem 1rem;font-family:'Barlow',sans-serif;font-size:.9rem;font-weight:300;color:var(--off);outline:none;transition:border-color .3s}
+.bk-field input:focus{border-color:var(--gold)}
+.bk-field input::placeholder{color:var(--gray2);opacity:.5}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;flex-wrap:wrap;gap:1rem}
+.btn-back{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--gray2);padding:.8rem 1.75rem;cursor:pointer;transition:all .25s}
+.btn-back:hover{border-color:var(--gold);color:var(--gold)}
+
+/* BK Success */
+.bk-success{display:none;text-align:center;padding:4rem 2rem;background:var(--black2);border:1px solid var(--gold-line)}
+.bk-s-icon{font-size:2.5rem;margin-bottom:1.5rem;display:block}
+.bk-s-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:.1em;background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.75rem}
+.bk-s-sub{font-size:.88rem;color:var(--gray);font-style:italic}
+
+/* ── CONTACT ── */
+.contact{display:grid;grid-template-columns:1fr 1fr}
+.contact-dark{background:var(--black2);padding:7rem 4rem;border-right:1px solid var(--gold-line);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.contact-dark::before{content:'';position:absolute;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-bottom:277px solid rgba(201,168,76,.03);bottom:-60px;left:calc(50% - 160px);pointer-events:none}
+.contact-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:.06em;color:var(--white);margin:1.25rem 0 3rem;line-height:1.05}
+.contact-title .gold-txt{background:var(--gMetal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ci-rows{display:flex;flex-direction:column}
+.ci{display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid rgba(201,168,76,.07);transition:padding-left .25s}
+.ci:first-child{border-top:1px solid rgba(201,168,76,.07)}
+.ci:hover{padding-left:.5rem}
+.ci-icon{width:40px;height:40px;border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;transition:border-color .25s,background .25s}
+.ci:hover .ci-icon{border-color:var(--gold);background:rgba(201,168,76,.07)}
+.ci-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gray2);margin-bottom:.25rem}
+.ci-val{font-size:.9rem;color:var(--off);line-height:1.5}
+.ci-val a{color:var(--gold2);text-decoration:none;transition:color .2s}
+.ci-val a:hover{color:var(--gold3)}
+.socials{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem}
+.soc-btn{font-family:'Barlow Condensed',sans-serif;font-size:.58rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold-line);color:var(--gray2);padding:.5rem 1.1rem;text-decoration:none;transition:all .25s}
+.soc-btn:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,168,76,.06)}
+
+.contact-form{background:var(--black3);padding:7rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.cf-title{font-family:'Barlow',sans-serif;font-size:1.2rem;font-style:italic;color:var(--gray);margin-top:.75rem;margin-bottom:2.5rem}
+.cform{display:flex;flex-direction:column;gap:1.25rem}
+.cform-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.cfield{display:flex;flex-direction:column;gap:.4rem}
+.cfield label{font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gray2)}
+.cfield input,.cfield textarea,.cfield select{background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.12);padding:.85rem 1rem;font-family:'Barlow',sans-serif;font-size:.88rem;font-weight:300;color:var(--off);outline:none;transition:border-color .3s,background .3s;resize:none;appearance:none;-webkit-appearance:none}
+.cfield input:focus,.cfield textarea:focus,.cfield select:focus{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.cfield input::placeholder,.cfield textarea::placeholder{color:var(--gray2);opacity:.5}
+.cfield select option{background:var(--black2);color:var(--off)}
+.csubmit{background:var(--gold);color:var(--black);border:none;padding:.95rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;align-self:flex-start;margin-top:.5rem;transition:background .25s,transform .2s;position:relative;overflow:hidden}
+.csubmit::before{content:'';position:absolute;inset:0;background:var(--gold3);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;z-index:0}
+.csubmit:hover::before{transform:scaleX(1)}
+.csubmit span{position:relative;z-index:1}
+
+/* ── FOOTER ── */
+footer{background:var(--black);border-top:1px solid var(--gold-line);padding:2rem 3.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{display:flex;align-items:center;text-decoration:none}
+.footer-copy{font-family:'Barlow Condensed',sans-serif;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray2)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-family:'Barlow Condensed',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray2);text-decoration:none;transition:color .25s}
+.footer-links a:hover{color:var(--gold)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid-bottom{grid-template-columns:repeat(3,1fr)}
+  .bk-svc-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links,.nav-book{display:none}
+  .hamburger{display:flex}
+  .hero-content{padding:0 1.5rem;max-width:100%}
+  .hero-rating,.hero-scroll{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .about-left,.about-right{padding:4rem 1.5rem}
+  .services{padding:5rem 1.5rem}
+  .svc-grid,.svc-grid-bottom{grid-template-columns:1fr}
+  .svc-note{text-align:left;max-width:none}
+  .testimonials{padding:5rem 1.5rem}
+  .testi-header{flex-direction:column}
+  .booking{padding:5rem 1.5rem}
+  .bk-svc-grid{grid-template-columns:1fr 1fr}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .bk-row{grid-template-columns:1fr}
+  .steps-row{gap:.25rem}
+  .step-line{width:30px}
+  .contact{grid-template-columns:1fr}
+  .contact-dark,.contact-form{padding:4rem 1.5rem}
+  .cform-row{grid-template-columns:1fr}
+  footer{padding:1.5rem;flex-direction:column;text-align:center}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .hero-name{font-size:clamp(4rem,18vw,6rem)}
+  .bk-svc-grid{grid-template-columns:1fr}
+  .time-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:1.75rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SHARED SVG DEFS -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <linearGradient id="gMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#8B6010"/>
+      <stop offset="20%"  stop-color="#C9A84C"/>
+      <stop offset="42%"  stop-color="#F0D878"/>
+      <stop offset="58%"  stop-color="#FFE898"/>
+      <stop offset="75%"  stop-color="#E2C46A"/>
+      <stop offset="88%"  stop-color="#C9A84C"/>
+      <stop offset="100%" stop-color="#8B6010"/>
+    </linearGradient>
+    <linearGradient id="gMetalH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#8B6010"/>
+      <stop offset="30%"  stop-color="#C9A84C"/>
+      <stop offset="55%"  stop-color="#F0D878"/>
+      <stop offset="75%"  stop-color="#C9A84C"/>
+      <stop offset="100%" stop-color="#8B6010"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <!-- Logo PNG in mobile menu -->
+  <div class="mobile-menu-logo">
+    <img src="Logo.png" alt="Studio Ivaneja" height="120" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 16px rgba(201,168,76,0.25))">
+  </div>
+  <a href="#services" onclick="closeMob()">Usluge</a>
+  <div class="mobile-divider"></div>
+  <a href="#booking" onclick="closeMob()">Zakazivanje</a>
+  <div class="mobile-divider"></div>
+  <a href="#testimonials" onclick="closeMob()">Utisci</a>
+  <div class="mobile-divider"></div>
+  <a href="#contact" onclick="closeMob()">Kontakt</a>
+  <a href="#booking" class="mobile-cta" onclick="closeMob()">Zakaži termin</a>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="Logo.png" alt="Studio Ivaneja" height="46" style="display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(201,168,76,0.2))">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Usluge</a></li>
+    <li><a href="#booking">Zakazivanje</a></li>
+    <li><a href="#testimonials">Utisci</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})"><span>Zakaži termin</span></button>
+  <button class="hamburger" id="hamburger" onclick="toggleMob()" aria-label="Meni">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <!-- Massive bg triangle -->
+  <div class="hero-bg-tri">
+    <svg viewBox="0 0 500 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="250,10 490,430 10,430" fill="none" stroke="url(#gMetalH)" stroke-width="2"/>
+      <polygon points="250,30 470,420 30,420" fill="none" stroke="url(#gMetalH)" stroke-width="1" opacity=".5"/>
+      <polyline points="80,430 250,590 420,430" fill="none" stroke="url(#gMetalH)" stroke-width="2"/>
+      <polyline points="100,430 250,566 400,430" fill="none" stroke="url(#gMetalH)" stroke-width="1" opacity=".5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-est">
+      <div class="hero-est-line"></div>
+      Frizerski Studio · Kraljevo · Est. 2012
+    </div>
+
+    <div class="hero-title">
+      <span class="hero-studio">Studio</span>
+      <span class="hero-name">IVAN<span class="gold-txt">EJA</span></span>
+    </div>
+
+    <p class="hero-tagline">
+      Više od salona — mesto gde se susreću preciznost zanata,<br>
+      umetnost boje i savremena lepota.
+    </p>
+
+    <div class="hero-pills">
+      <span class="hero-pill">✂️ Frizure</span>
+      <span class="hero-pill">🎨 Color Expert</span>
+      <span class="hero-pill">💄 Make Up</span>
+      <span class="hero-pill">💅 Nadogradnja</span>
+      <span class="hero-pill">💈 Barber</span>
+      <span class="hero-pill">🪒 Depilacija</span>
+      <span class="hero-pill">💎 Piercing</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#booking" class="btn-gold">Zakaži termin</a>
+      <a href="#services" class="btn-ghost">Naše usluge →</a>
+    </div>
+  </div>
+
+  <!-- Hero logo — real PNG, transparent bg works perfectly on dark -->
+  <div style="position:absolute;right:3%;top:50%;transform:translateY(-50%);z-index:4;opacity:0;animation:fadeIn 1.2s ease forwards .8s">
+    <img src="Logo.png" alt="Studio Ivaneja" style="display:block;width:min(340px,32vw);object-fit:contain;filter:drop-shadow(0 8px 40px rgba(201,168,76,0.18))">
+  </div>
+
+  <div class="hero-rating">
+    <div class="hr-num">4.6</div>
+    <div class="hr-stars">★★★★★</div>
+    <div class="hr-label">Google · 375 recenzija</div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hs-line"></div>
+    <span class="hs-txt">Scroll</span>
+  </div>
+</section>
+
+<div class="gold-rule-3"></div>
+
+<!-- ══ STATS ══ -->
+<div class="stats">
+  <div class="stat reveal">
+    <span class="stat-n">2012</span>
+    <span class="stat-l">Godina osnivanja</span>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-n">4.6★</span>
+    <span class="stat-l">Google ocena</span>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-n">375+</span>
+    <span class="stat-l">Recenzija</span>
+  </div>
+  <div class="stat reveal">
+    <span class="stat-n">7</span>
+    <span class="stat-l">Uslužnih kategorija</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="about-left">
+    <p class="sec-tag reveal">O studiju</p>
+    <h2 class="sec-title reveal">Zanat koji<br><span class="gold-txt">govori sam</span><br>za sebe</h2>
+    <p class="about-text reveal">
+      <strong>Studio Ivaneja</strong> nije samo frizerski salon — to je potpuni beauty studio sa dugogodišnjom tradicijom i timom posvećenim savršenstvu. Od 2012. godine gradimo reputaciju zasnovanu na preciznosti, kreativnosti i ljubavi prema zanatu.
+    </p>
+    <p class="about-text reveal" style="margin-top:.85rem">
+      Naš studio pokriva sve aspekte lepote — od ekspertskog kolorisanja i frizura do makeup, nadogradnje noktiju, depilacije, barber usluga i piercinga. Jedno mesto, sve što vam treba.
+    </p>
+    <div class="about-quote reveal">
+      "Svaki klijent zaslužuje pažnju, preciznost i rezultat koji premašuje očekivanja."
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-feat reveal">
+      <div class="af-icon">📍</div>
+      <div><p class="af-lbl">Lokacija</p><p class="af-val">SV Nikolaj Žički 8g, Kraljevo, Srbija</p></div>
+    </div>
+    <div class="about-feat reveal">
+      <div class="af-icon">🕐</div>
+      <div><p class="af-lbl">Radno vreme</p><p class="af-val">Pon–Sub: 08:00–21:00<br>Ned: 08:00–15:00</p></div>
+    </div>
+    <div class="about-feat reveal">
+      <div class="af-icon">⭐</div>
+      <div><p class="af-lbl">Google ocena</p><p class="af-val">4.6 ★★★★★ · 375+ recenzija</p></div>
+    </div>
+    <div class="about-feat reveal">
+      <div class="af-icon">🏆</div>
+      <div><p class="af-lbl">Iskustvo</p><p class="af-val">13+ godina u industriji lepote</p></div>
+    </div>
+    <div class="about-feat reveal">
+      <div class="af-icon">💎</div>
+      <div><p class="af-lbl">Specijalizacija</p><p class="af-val">Color Expert · Bridal · Barber</p></div>
+    </div>
+    <div class="about-feat reveal">
+      <div class="af-icon">📞</div>
+      <div><p class="af-lbl">Kontakt</p><p class="af-val"><a href="tel:+381642082142" style="color:var(--gold2);text-decoration:none">064 208 2142</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services">
+  <div class="svc-header">
+    <div>
+      <p class="sec-tag reveal">Usluge</p>
+      <h2 class="sec-title reveal">Sve što<br><span class="gold-txt">trebate</span></h2>
+    </div>
+    <p class="svc-note reveal">Sedam kategorija usluga pod jednim krovom — za sve i svakoga.</p>
+  </div>
+
+  <!-- Row 1: 4 services -->
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <span class="svc-num">01</span>
+      <span class="svc-icon">✂️</span>
+      <h3 class="svc-name">Frizure</h3>
+      <p class="svc-desc">Šišanje, feniranje, svečane frizure i stilizacija za svaku priliku. Preciznost i kreativnost u svakom rezu.</p>
+      <span class="svc-price">od 1.500 RSD</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">02</span>
+      <span class="svc-icon">🎨</span>
+      <h3 class="svc-name">Color Expert</h3>
+      <p class="svc-desc">Bojenje, balayage, highlights, ombre i sve tehnike kolorisanja. Ekspertska promena boje bez kompromisa.</p>
+      <span class="svc-price">od 3.000 RSD</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">03</span>
+      <span class="svc-icon">💅</span>
+      <h3 class="svc-name">Nadogradnja</h3>
+      <p class="svc-desc">Nadogradnja noktiju gelom i akrilatom, manikir i pedikir usluge. Savršeni nokti svaki put.</p>
+      <span class="svc-price">od 2.500 RSD</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">04</span>
+      <span class="svc-icon">💄</span>
+      <h3 class="svc-name">Make Up</h3>
+      <p class="svc-desc">Profesionalno šminkanje za svečane prilike, venčanja, fotografisanja i svakodnevni glamur.</p>
+      <span class="svc-price">od 3.500 RSD</span>
+    </div>
+  </div>
+
+  <!-- Row 2: 3 services -->
+  <div class="svc-grid-bottom">
+    <div class="svc-card reveal">
+      <span class="svc-num">05</span>
+      <span class="svc-icon">💈</span>
+      <h3 class="svc-name">Barber</h3>
+      <p class="svc-desc">Muško šišanje, oblikovanje i stilizacija brade, klasično brijanje. Prava berberska usluga.</p>
+      <span class="svc-price">od 1.200 RSD</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">06</span>
+      <span class="svc-icon">🪒</span>
+      <h3 class="svc-name">Depilacija</h3>
+      <p class="svc-desc">Depilacija tela voskom i drugim metodama. Brzo, precizno i dugotrajno — za glatku kožu tokom cele sezone.</p>
+      <span class="svc-price">od 800 RSD</span>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-num">07</span>
+      <span class="svc-icon">💎</span>
+      <h3 class="svc-name">Piercing</h3>
+      <p class="svc-desc">Profesionalni piercing u sterilnim uslovima sa kvalitetnim nakitom. Savet i nega posle piercinga.</p>
+      <span class="svc-price">od 1.500 RSD</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-header">
+    <div>
+      <p class="sec-tag reveal">Utisci</p>
+      <h2 class="sec-title reveal">Šta klijenti<br><span class="gold-txt">kažu</span></h2>
+    </div>
+    <div class="testi-summary reveal">
+      <span class="ts-num">4.6</span>
+      <div>
+        <div class="ts-stars">★★★★★</div>
+        <div class="ts-label">375+ Google recenzija</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="car-outer" id="carOuter">
+    <div class="car-track" id="carTrack">
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Salon je odličan. Došla sam u Kraljevo po preporuci. Odlični koloristi, balayage savršen, efikasni, salon uredan, jednom rečju sve na svom mestu."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">M</span></div><div><p class="tc-name">Milica J.</p><p class="tc-when">Pre mesec dana</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Odlična usluga, ljubazno osoblje. I rade nedeljom — to je retko! Već godinama koristim usluge ovog salona. Ljubazni, fini, profesionalni."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">A</span></div><div><p class="tc-name">Ana K.</p><p class="tc-when">Pre 3 nedelje</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Barber usluga je vrhunska. Dolazim svake dve nedelje i svaki put sam zadovoljan. Profesionalan tim koji zna šta radi. Preporučujem svim muškarcima u Kraljevu."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">N</span></div><div><p class="tc-name">Nikola V.</p><p class="tc-when">Pre 2 nedelje</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Šminkanje za venčanje — Ivaneja je uradila savršen posao. Svaka detalj je bio na mestu, trajalo je ceo dan. Sve drugarice su pitale ko me je šminkao. Hvala puno!"</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">J</span></div><div><p class="tc-name">Jelena P.</p><p class="tc-when">Pre 5 nedelja</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Keratin tretman i bojenje — uradili su oba u jednoj sesiji i kosa izgleda neverovatno. Stručni su, brzi i prijatni. Definitivno moj novi omiljeni salon u gradu."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">S</span></div><div><p class="tc-name">Sara B.</p><p class="tc-when">Pre 2 meseca</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Nadogradnja noktiju — savršena! Nisu pukle ni posle mesec dana, boja je ostala sjajna. Cena je super za kvalitet koji dobijete. Vraćam se definitivno."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">T</span></div><div><p class="tc-name">Tamara D.</p><p class="tc-when">Pre mesec dana</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Piercing je urađen u sterilnim uslovima, bez bola i sa detaljnim uputstvima za negu. Osoblje je prijatno i profesionalno. Preporučujem svima koji razmišljaju."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">K</span></div><div><p class="tc-name">Katarina M.</p><p class="tc-when">Pre 3 nedelje</p></div></div>
+      </div>
+
+      <div class="testi-card">
+        <span class="tc-google">Google</span>
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Dolazim već tri godine i nikada nisam bila razočarana. Tačnost, ljubaznost i neverovatni rezultati. Studio Ivaneja je jedino mesto gde mi dira kosu u Kraljevu."</p>
+        <div class="tc-author"><div class="tc-avatar-wrap"><span style="font-family:'Bebas Neue',sans-serif;font-size:1rem;background:linear-gradient(135deg,#8B6010,#F0D878);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">D</span></div><div><p class="tc-name">Dragana R.</p><p class="tc-when">Pre nedelju dana</p></div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="car-controls">
+    <button class="car-btn" id="cPrev" onclick="cPrev()" aria-label="Prethodni">‹</button>
+    <div class="car-dots" id="cDots"></div>
+    <button class="car-btn" id="cNext" onclick="cNext()" aria-label="Sledeći">›</button>
+  </div>
+</section>
+
+<!-- ══ BOOKING ══ -->
+<section class="booking" id="booking">
+  <div class="bk-inner">
+    <div class="bk-head">
+      <p class="sec-tag" style="justify-content:center">Online zakazivanje</p>
+      <h2 class="sec-title">Zakažite <span class="gold-txt">termin</span></h2>
+      <p class="bk-sub">Izaberite uslugu, datum i slobodan termin</p>
+    </div>
+
+    <div class="steps-row" id="stepsRow">
+      <div class="step-item active" id="si1"><div class="step-dot active" id="sd1">1</div><div class="step-lbl">Usluga</div></div>
+      <div class="step-line"></div>
+      <div class="step-item" id="si2"><div class="step-dot" id="sd2">2</div><div class="step-lbl">Datum</div></div>
+      <div class="step-line"></div>
+      <div class="step-item" id="si3"><div class="step-dot" id="sd3">3</div><div class="step-lbl">Termin</div></div>
+      <div class="step-line"></div>
+      <div class="step-item" id="si4"><div class="step-dot" id="sd4">4</div><div class="step-lbl">Potvrda</div></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="bk-panel active" id="bkP1">
+      <div class="bk-svc-grid">
+        <div class="bk-svc" data-svc="Frizure" data-price="od 1.500 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">✂️ Frizure</div><div class="bk-svc-price">od 1.500 RSD · ~45 min</div></div>
+        <div class="bk-svc" data-svc="Color Expert" data-price="od 3.000 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">🎨 Color Expert</div><div class="bk-svc-price">od 3.000 RSD · ~90 min</div></div>
+        <div class="bk-svc" data-svc="Nadogradnja noktiju" data-price="od 2.500 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">💅 Nadogradnja</div><div class="bk-svc-price">od 2.500 RSD · ~75 min</div></div>
+        <div class="bk-svc" data-svc="Make Up" data-price="od 3.500 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">💄 Make Up</div><div class="bk-svc-price">od 3.500 RSD · ~60 min</div></div>
+        <div class="bk-svc" data-svc="Barber" data-price="od 1.200 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">💈 Barber</div><div class="bk-svc-price">od 1.200 RSD · ~30 min</div></div>
+        <div class="bk-svc" data-svc="Depilacija" data-price="od 800 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">🪒 Depilacija</div><div class="bk-svc-price">od 800 RSD · ~30 min</div></div>
+        <div class="bk-svc" data-svc="Piercing" data-price="od 1.500 RSD" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">💎 Piercing</div><div class="bk-svc-price">od 1.500 RSD · ~20 min</div></div>
+      </div>
+      <div class="bk-nav"><div></div><button class="btn-gold" onclick="goStep(2)"><span>Sledeći korak →</span></button></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="bk-panel" id="bkP2">
+      <div class="cal-wrap">
+        <div class="cal-nav">
+          <button class="cal-arr" onclick="prevMo()">‹</button>
+          <span class="cal-lbl" id="calLbl"></span>
+          <button class="cal-arr" onclick="nextMo()">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="bk-nav"><button class="btn-back" onclick="goStep(1)">← Nazad</button><button class="btn-gold" onclick="goStep(3)"><span>Sledeći korak →</span></button></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="bk-panel" id="bkP3">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray2);margin-bottom:1.5rem">Slobodni termini za <span id="dateLbl" style="color:var(--gold2)"></span></p>
+      <div class="time-grid" id="timeGrid"></div>
+      <div class="bk-nav"><button class="btn-back" onclick="goStep(2)">← Nazad</button><button class="btn-gold" onclick="goStep(4)"><span>Sledeći korak →</span></button></div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="bk-panel" id="bkP4">
+      <div class="confirm-box">
+        <div class="confirm-ttl">Pregled zakazivanja</div>
+        <div class="confirm-row"><span class="cr-lbl">Usluga</span><span class="cr-val" id="confSvc">—</span></div>
+        <div class="confirm-row"><span class="cr-lbl">Datum</span><span class="cr-val" id="confDate">—</span></div>
+        <div class="confirm-row"><span class="cr-lbl">Termin</span><span class="cr-val" id="confTime">—</span></div>
+        <div class="confirm-row"><span class="cr-lbl">Cena</span><span class="cr-val" id="confPrice">—</span></div>
+      </div>
+      <div class="bk-form">
+        <div class="bk-row">
+          <div class="bk-field"><label>Ime i prezime</label><input type="text" id="bkName" placeholder="Ana Jovanović"></div>
+          <div class="bk-field"><label>Telefon</label><input type="tel" id="bkPhone" placeholder="064 208 2142"></div>
+        </div>
+        <div class="bk-field"><label>Email (opciono)</label><input type="email" id="bkEmail" placeholder="ana@gmail.com"></div>
+      </div>
+      <div class="bk-nav"><button class="btn-back" onclick="goStep(3)">← Nazad</button><button class="btn-gold" onclick="confirmBk()"><span>Potvrdi termin ✓</span></button></div>
+    </div>
+
+    <!-- Success -->
+    <div class="bk-success" id="bkSuccess">
+      <span class="bk-s-icon">✂️</span>
+      <div class="bk-s-title">Termin potvrđen!</div>
+      <p class="bk-s-sub" id="bkMsg">Hvala! Vidimo se uskoro u Studio Ivaneja.</p>
+      <br><br>
+      <button class="btn-gold" onclick="resetBk()"><span>Zakaži novi termin</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact" id="contact">
+  <div class="contact-dark">
+    <p class="sec-tag reveal">Kontakt</p>
+    <h2 class="contact-title reveal">Studio<br><span class="gold-txt">Ivaneja</span></h2>
+    <div class="ci-rows">
+      <div class="ci reveal"><div class="ci-icon">📞</div><div><p class="ci-lbl">Telefon</p><p class="ci-val"><a href="tel:+381642082142">064 208 2142</a></p></div></div>
+      <div class="ci reveal"><div class="ci-icon">📍</div><div><p class="ci-lbl">Lokacija</p><p class="ci-val"><a href="https://maps.app.goo.gl/DsuFSXAa8GX7rEjQ8" target="_blank">SV Nikolaj Žički 8g, Kraljevo, Srbija<br><small style="font-size:.75em;opacity:.6">Otvori na Google Maps →</small></a></p></div></div>
+      <div class="ci reveal"><div class="ci-icon">📸</div><div><p class="ci-lbl">Instagram</p><p class="ci-val"><a href="https://www.instagram.com/studio_ivaneja/" target="_blank">@studio_ivaneja</a></p></div></div>
+      <div class="ci reveal"><div class="ci-icon">🕐</div><div><p class="ci-lbl">Radno vreme</p><p class="ci-val">Pon–Sub: 08:00–21:00<br>Ned: 08:00–15:00</p></div></div>
+    </div>
+    <div class="socials reveal">
+      <a href="https://www.instagram.com/studio_ivaneja/" target="_blank" class="soc-btn">Instagram</a>
+      <a href="https://maps.app.goo.gl/DsuFSXAa8GX7rEjQ8" target="_blank" class="soc-btn">Google Maps</a>
+      <a href="tel:+381642082142" class="soc-btn">Pozovite nas</a>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <p class="sec-tag reveal">Poruka</p>
+    <h2 class="sec-title reveal" style="font-size:clamp(1.8rem,3vw,2.5rem)">Pišite <span class="gold-txt">nam</span></h2>
+    <p class="cf-title reveal">Odgovaramo brzo</p>
+    <form class="cform reveal" onsubmit="handleForm(event)">
+      <div class="cform-row">
+        <div class="cfield"><label>Ime i prezime</label><input type="text" placeholder="Ana Jovanović"></div>
+        <div class="cfield"><label>Telefon</label><input type="tel" placeholder="064 208 2142"></div>
+      </div>
+      <div class="cfield">
+        <label>Usluga</label>
+        <select>
+          <option value="" disabled selected>Izaberite uslugu</option>
+          <option>Frizure</option>
+          <option>Color Expert</option>
+          <option>Nadogradnja noktiju</option>
+          <option>Make Up</option>
+          <option>Barber</option>
+          <option>Depilacija</option>
+          <option>Piercing</option>
+        </select>
+      </div>
+      <div class="cfield"><label>Poruka</label><textarea rows="3" placeholder="Vaša poruka ili željeni termin..."></textarea></div>
+      <button type="submit" class="csubmit"><span>Pošaljite poruku</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#" class="footer-logo">
+    <img src="Logo.png" alt="Studio Ivaneja" height="48" style="display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(201,168,76,0.15))">
+  </a>
+  <span class="footer-copy">© 2026 Studio Ivaneja · Est. 2012 · Kraljevo</span>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/studio_ivaneja/" target="_blank">Instagram</a>
+    <a href="https://maps.app.goo.gl/DsuFSXAa8GX7rEjQ8" target="_blank">Google Maps</a>
+    <a href="tel:+381642082142">Kontakt</a>
+  </div>
+</footer>
+
+<script>
+/* ── MOBILE MENU ── */
+function toggleMob(){
+  const h=document.getElementById('hamburger'),m=document.getElementById('mobileMenu');
+  h.classList.toggle('open');m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+function closeMob(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50));
+
+/* ── REVEAL ── */
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── CAROUSEL ── */
+let cIdx=0;
+const carTrack=document.getElementById('carTrack');
+const carOuter=document.getElementById('carOuter');
+const carCards=[...carTrack.querySelectorAll('.testi-card')];
+const cDotsEl=document.getElementById('cDots');
+
+function getVis(){return window.innerWidth<=900?1:window.innerWidth<=1200?2:3}
+let totalSlides=Math.ceil(carCards.length/getVis());
+
+function buildDots(){
+  const v=getVis();totalSlides=Math.ceil(carCards.length/v);
+  cDotsEl.innerHTML='';
+  for(let i=0;i<totalSlides;i++){
+    const d=document.createElement('button');
+    d.className='dot'+(i===cIdx?' active':'');
+    d.onclick=()=>goCar(i);cDotsEl.appendChild(d);
+  }
+}
+
+function updateCarousel(){
+  const vis=getVis();
+  const margin=vis===1?0:24;
+  const cardW=(carOuter.offsetWidth-(vis-1)*margin)/vis;
+  carCards.forEach(c=>{
+    c.style.flex=`0 0 ${cardW}px`;
+    c.style.width=`${cardW}px`;
+    c.style.maxWidth=`${cardW}px`;
+    c.style.marginRight=`${margin}px`;
+  });
+  const offset=cIdx*(carOuter.offsetWidth+margin);
+  carTrack.style.transform=`translateX(-${offset}px)`;
+  totalSlides=Math.ceil(carCards.length/vis);
+  cDotsEl.querySelectorAll('.dot').forEach((d,i)=>{if(d)d.classList.toggle('active',i===cIdx)});
+  const pb=document.getElementById('cPrev'),nb=document.getElementById('cNext');
+  if(pb)pb.disabled=cIdx===0;
+  if(nb)nb.disabled=cIdx>=totalSlides-1;
+}
+
+function goCar(i){cIdx=i;updateCarousel()}
+function cPrev(){if(cIdx>0){cIdx--;updateCarousel()}}
+function cNext(){if(cIdx<totalSlides-1){cIdx++;updateCarousel()}}
+
+let tX=0;
+carOuter.addEventListener('touchstart',e=>{tX=e.touches[0].clientX},{passive:true});
+carOuter.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tX;if(Math.abs(dx)>40){dx<0?cNext():cPrev()}});
+window.addEventListener('resize',()=>{cIdx=0;buildDots();updateCarousel()});
+buildDots();updateCarousel();
+setInterval(()=>{if(cIdx<totalSlides-1)cNext();else{cIdx=0;updateCarousel()}},6000);
+
+/* ── BOOKING ── */
+const bk={svc:null,price:null,date:null,dateLbl:null,time:null};
+const MONTHS=['Januar','Februar','Mart','April','Maj','Jun','Jul','Avgust','Septembar','Oktobar','Novembar','Decembar'];
+const DAYS=['Ned','Pon','Uto','Sre','Čet','Pet','Sub'];
+let calY,calM;
+function initCal(){const n=new Date();calY=n.getFullYear();calM=n.getMonth()}
+
+function goStep(n){
+  if(n===2&&!bk.svc){alert('Molimo izaberite uslugu.');return}
+  if(n===3&&!bk.date){alert('Molimo izaberite datum.');return}
+  if(n===4&&!bk.time){alert('Molimo izaberite termin.');return}
+  document.querySelectorAll('.bk-panel').forEach((p,i)=>p.classList.toggle('active',i+1===n));
+  for(let i=1;i<=4;i++){
+    const d=document.getElementById('sd'+i),s=document.getElementById('si'+i);
+    d.classList.remove('active','done');s.classList.remove('active');
+    if(i<n){d.classList.add('done');d.textContent='✓'}
+    else if(i===n){d.classList.add('active');d.textContent=i;s.classList.add('active')}
+    else d.textContent=i;
+  }
+  if(n===2)renderCal();
+  if(n===3)renderSlots();
+  if(n===4)fillConf();
+}
+
+function pickSvc(el){
+  document.querySelectorAll('.bk-svc').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');bk.svc=el.dataset.svc;bk.price=el.dataset.price;
+}
+
+function renderCal(){
+  document.getElementById('calLbl').textContent=MONTHS[calM]+' '+calY;
+  const g=document.getElementById('calGrid');g.innerHTML='';
+  ['Pon','Uto','Sre','Čet','Pet','Sub','Ned'].forEach(d=>{
+    const el=document.createElement('div');el.className='cal-dlbl';el.textContent=d;g.appendChild(el);
+  });
+  const first=new Date(calY,calM,1).getDay();
+  const days=new Date(calY,calM+1,0).getDate();
+  const today=new Date();today.setHours(0,0,0,0);
+  const off=first===0?6:first-1;
+  for(let i=0;i<off;i++){const b=document.createElement('div');b.className='cal-day';g.appendChild(b)}
+  for(let d=1;d<=days;d++){
+    const date=new Date(calY,calM,d);
+    const ds=date.toISOString().split('T')[0];
+    const el=document.createElement('div');
+    el.className='cal-day';el.textContent=d;
+    if(date.toDateString()===today.toDateString())el.classList.add('today');
+    if(ds===bk.date)el.classList.add('selected');
+    if(date<today){el.classList.add('past')}
+    else{
+      el.classList.add('available');
+      el.onclick=()=>{
+        document.querySelectorAll('.cal-day.selected').forEach(x=>x.classList.remove('selected'));
+        el.classList.add('selected');bk.date=ds;bk.time=null;
+        bk.dateLbl=DAYS[date.getDay()]+', '+d+'. '+MONTHS[calM];
+      };
+    }
+    g.appendChild(el);
+  }
+}
+function prevMo(){calM--;if(calM<0){calM=11;calY--}renderCal()}
+function nextMo(){calM++;if(calM>11){calM=0;calY++}renderCal()}
+
+function seeded(s){let v=s;return()=>{v=(v*9301+49297)%233280;return v/233280}}
+function pad(n){return String(n).padStart(2,'0')}
+
+function renderSlots(){
+  document.getElementById('dateLbl').textContent=bk.dateLbl||bk.date;
+  const g=document.getElementById('timeGrid');g.innerHTML='';
+  const slots=[];
+  for(let h=8;h<21;h++){slots.push(pad(h)+':00');slots.push(pad(h)+':30')}
+  const rng=seeded([...(bk.date||'x')].reduce((a,c)=>a+c.charCodeAt(0),0));
+  slots.forEach(t=>{
+    const booked=rng()<.38;
+    const el=document.createElement('div');
+    el.className='time-slot '+(booked?'booked':'available')+(bk.time===t?' selected':'');
+    el.innerHTML=t+`<span class="slot-st">${booked?'zauzet':'slobodan'}</span>`;
+    if(!booked)el.onclick=()=>{
+      document.querySelectorAll('.time-slot.selected').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');bk.time=t;
+    };
+    g.appendChild(el);
+  });
+}
+
+function fillConf(){
+  document.getElementById('confSvc').textContent=bk.svc||'—';
+  document.getElementById('confDate').textContent=bk.dateLbl||bk.date||'—';
+  document.getElementById('confTime').textContent=bk.time||'—';
+  document.getElementById('confPrice').textContent=bk.price||'—';
+}
+
+function confirmBk(){
+  const name=document.getElementById('bkName').value.trim();
+  if(!name){alert('Molimo unesite ime.');return}
+  document.querySelectorAll('.bk-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('stepsRow').style.display='none';
+  document.getElementById('bkSuccess').style.display='block';
+  document.getElementById('bkMsg').textContent=`Hvala, ${name}! Zakazano: ${bk.svc}, ${bk.dateLbl} u ${bk.time}. Vidimo se u Studio Ivaneja!`;
+}
+
+function resetBk(){
+  Object.assign(bk,{svc:null,price:null,date:null,dateLbl:null,time:null});
+  document.getElementById('bkSuccess').style.display='none';
+  document.getElementById('stepsRow').style.display='';
+  document.querySelectorAll('.bk-svc').forEach(o=>o.classList.remove('selected'));
+  goStep(1);
+}
+
+/* ── CONTACT FORM ── */
+function handleForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.csubmit span');
+  const orig=btn.textContent;
+  btn.textContent='Poslato! ✓';
+  btn.parentElement.style.background='#555';
+  setTimeout(()=>{btn.textContent=orig;btn.parentElement.style.background='';e.target.reset()},3000);
+}
+
+initCal();
+</script>
+</body>
+</html>
